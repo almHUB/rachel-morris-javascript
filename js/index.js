@@ -66,7 +66,7 @@ messageForm.addEventListener("submit", function (event) {
   messageList.classList.add("msgUl");
   newMessage.classList.add("msgItem");
 
-  newMessage.innerHTML = `<a href="mailto: ${email}">${name}</a>
+  newMessage.innerHTML = `<a href="mailto:${email}">${name}</a>
    <span>${message}</span>`;
 
   //REMOVE BUTTON
@@ -83,8 +83,9 @@ messageForm.addEventListener("submit", function (event) {
     // console.log(messageList);
     // console.log(newMessage);
 
-    //.remove() NEVER ACTUALL GETS listLen DOWN TO ZERO
-    if (listLength === 1) {
+    listLength = messageList.getElementsByTagName("li").length;
+
+    if (listLength === 0) {
       messageSection.classList.add("hidden");
     }
   });
@@ -106,4 +107,29 @@ messageForm.addEventListener("submit", function (event) {
   messageForm.reset();
 });
 
-console.log(window.innerWidth);
+// IMPLEMENTATION OF FETCH API
+
+// fetch the almhub repositories from this URL
+fetch("https://api.github.com/users/almhub/repos")
+  //fetch will return a promise object, then method will convert the json data into a JS object containing the user repos
+  .then((response) => response.json())
+  //following then method will store the JS object in the repositories variable
+  .then((data) => {
+    let repositories = data;
+    console.log(repositories);
+    // console.log(typeof repositories);
+    // console.log(repositories.length);
+    // console.log(repositories[0]);
+    // console.log(repositories[0].name);
+
+    const projectSection = document.getElementById("Projects");
+    const projectList = projectSection.querySelector("ul");
+
+    for (let i = 0; i < repositories.length; i++) {
+      let project = document.createElement("li");
+      project.classList.add("projectItem");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch((error) => console.error("Error:", error));
