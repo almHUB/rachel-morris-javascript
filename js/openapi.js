@@ -6,8 +6,6 @@ const thisYear = today.getFullYear();
 const footer = document.querySelector("footer");
 const copyright = footer.querySelector("span");
 
-copyright.classList.add("footer-class");
-
 copyright.innerHTML = `&copy; ${thisYear} Rachel Morris`;
 
 //USING DOG API ENDPOINTS:
