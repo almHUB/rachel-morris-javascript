@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <title>THE DREAM MACHINE</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="HTML, CSS, JavaScript, Creative Technology, Interdisciplinary Learning, Code to Learn"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sedgwick+Ave+Display&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/openapi.css" />
+  </head>
+  <body id="home">
+    <nav>
+      <a class="home-link" href="#home"
+        ><img
+          class="avatar"
+          src="images/avatar.png"
+          alt="A lady with short blue hair wearing green shades and has a green and orange-spotted nudibranch on her shoulder."
+      /></a>
+
+      <a class="nav-links" href="index.html">&nbsp;Home&nbsp;</a>
+
+      <a class="nav-links" href="#storyForm">&nbsp;write your story&nbsp;</a>
+    </nav>
+
+    <main>
+      <section class="header-section">
+        <div class="banner-div">
+          <h1>DREAM MACHINE</h1>
+        </div>
+      </section>
+
+      <section id="top-levelSec">
+        <div>
+          <div>
+            <p class="opening-para">
+              Welcome to The Dream Machine. <br />
+              <br />
+              The power of the imagination is endless and indispensable, and
+              every great story begins there.
+              <br />
+              <br />
+              Click the button below to meet a random dog, and let that furry
+              face spark your imagination. Use the image as inspiration for a
+              short story of your own.
+              <br /><br />
+            </p>
+            <button id="random_btn">click</button>
+            <br />
+
+            <img id="main-img" src="images/blob.png" alt="a random dog" />
+
+            <p class="sub-para">
+              Want a specific companion? <br />
+              <br />
+              Choose a breed from the dropdown list and click Select to meet a
+              random dog of that breed.
+            </p>
+            <br />
+
+            <form name="select_breed" class="breedForm">
+              <label for="breed_select">Select a Breed:</label>
+              <br />
+              <select name="breedList" id="breed_select" required>
+                <option value="" selected>//</option>
+              </select>
+              <br />
+
+              <button id="select_btn">select</button>
+            </form>
+
+            <br />
+
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY FORM -->
+      <section id="storyForm">
+        <h2 class="storyform-header">dream a little</h2>
+        <p class="storyform_p">
+          Let the image launch your thoughts, and allow your mind roam far
+          beyond the frame. Invite new ideas, unexpected settings, and
+          surprising elements into your tale. Dream a little. Think impossibly.
+          When your story feels ready, write it in the form below and submit it.
+        </p>
+        <form name="write_story" class="story_form">
+          <label class="storyLabel">
+            author: <br />
+            <input type="text" name="usersName" required />
+          </label>
+          <br />
+          <label class="storyLabel">
+            title: <br />
+            <input type="text" name="usersTitle" required />
+          </label>
+          <br />
+
+          <label class="storyLabel">
+            story: <br />
+            <textarea name="usersStory" required></textarea>
+          </label>
+          <br />
+          <button class="submitButton" type="submit">Submit</button>
+        </form>
+      </section>
+
+      <section id="stories">
+        <h2 class="storyListHeader">stories</h2>
+        <ul></ul>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <span>FOOTER STUFF</span>
+        <span
+          ><a href="https://github.com/almHUB"
+            ><img
+              class="logo"
+              src="images/githublogo.png"
+              alt="GitHub logo" /></a
+        ></span>
+        <span
+          ><a href="https://www.instagram.com/thescoutprogram/"
+            ><img
+              class="logo"
+              src="images/iglogo.png"
+              alt="Instagram logo" /></a
+        ></span>
+      </div>
+    </footer>
+
+    <script src="js/openapi.js"></script>
+  </body>
+</html>
