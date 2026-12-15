@@ -46,6 +46,8 @@ for (let i = 0; i < skills.length; i++) {
   skillsList.appendChild(skill);
 }
 
+// CREATING THE FORM
+
 const messageForm = document.forms["leave_message"];
 document.getElementById("messages").classList.add("hidden");
 

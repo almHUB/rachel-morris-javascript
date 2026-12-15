@@ -330,6 +330,10 @@ CONNECT SECTION CONTENT FORMAT
   }
 }
 
+/* ==== 
+FORM AND MESSAGE SECTION FORMAT
+==== */
+
 .leaveMsgHeader {
   /* background-color: #ff4500; */
   margin-top: 7.2rem;
