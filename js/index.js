@@ -134,7 +134,7 @@ fetch("https://api.github.com/users/almhub/repos")
       project.innerHTML = `
       <a href="${repositories[i].html_url}">${repositories[i].name}</a>
       <br>
-      <p class="projectPara">${repositories[i].description} </p>
+      <p class="projectPara">${repositories[i].description || ""} </p>
         
       `;
       projectList.appendChild(project);

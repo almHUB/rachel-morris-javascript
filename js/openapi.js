@@ -98,11 +98,11 @@ fetch(allBreedsURL)
     //iterate through the allBreeds object like an array and for each key/breed:
     for (let i = 0; i < response2.length; i++) {
       //create an option element
-      const breed = document.createElement("option");
+      const breedOption = document.createElement("option");
       //set the option element innerText = response2[i]/allBreeds[i]
-      breed.innerText = response2[i];
+      breedOption.innerText = response2[i];
       //each key/breed will append as an option element in selectElement
-      selectElement.appendChild(breed);
+      selectElement.appendChild(breedOption);
     }
   })
   .catch(console.error);
