@@ -15,7 +15,7 @@ TYPOGRAPHY
 ==== */
 .about-para {
   /* border: red solid;  */
-  font-size: 2rem;
+  font-size: 1.75rem;
   /* font-weight: 100; */
 
   @media (max-width: 500px) {
@@ -24,7 +24,7 @@ TYPOGRAPHY
 }
 
 .exp-paras {
-  font-size: 2rem;
+  font-size: 1.5rem;
   /* font-weight: 100; */
   @media (max-width: 500px) {
     font-size: 8vw;
@@ -35,7 +35,7 @@ h3 {
   /* experience titles */
   /* border: red solid; */
   margin: 0;
-  font-size: 2.5rem;
+  font-size: 2rem;
 
   @media (max-width: 500px) {
     font-size: 10vw;
@@ -302,12 +302,20 @@ PROJECTS SECTION CONTENT FORMAT
   }
 }
 
+.projectPara {
+  font-variant: normal;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: aliceblue;
+}
+
 /* ==== 
 CONNECT SECTION CONTENT FORMAT
 ==== */
 
 #Connect ul {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 20px;
   list-style: none;
@@ -324,6 +332,16 @@ CONNECT SECTION CONTENT FORMAT
 
 .ig-logo {
   width: 200px;
+
+  @media (max-width: 500px) {
+    width: 40vw;
+  }
+}
+
+.email-logo {
+  /* border: red solid; */
+  padding: 18px;
+  width: 125px;
 
   @media (max-width: 500px) {
     width: 40vw;

@@ -116,7 +116,7 @@ fetch("https://api.github.com/users/almhub/repos")
   //fetch will return a promise object, then method will convert the json data into a JS object containing the user repos
   .then((response) => response.json())
   //following then method will store the JS object in the repositories variable
-  .then((data) => {
+  .then(async (data) => {
     let repositories = data;
     console.log(repositories);
     // console.log(typeof repositories);
@@ -129,8 +129,16 @@ fetch("https://api.github.com/users/almhub/repos")
 
     for (let i = 0; i < repositories.length; i++) {
       let project = document.createElement("li");
+      let projectPara = document.createElement("p");
+      projectPara.innerText = repositories[i].description;
+
       project.classList.add("projectItem");
-      project.innerText = repositories[i].name;
+      project.innerHTML = `
+      <a href="${repositories[i].html_url}">${repositories[i].name}</a>
+      <br>
+      <p class="projectPara">${projectPara.innerText} </p>
+        
+      `;
       projectList.appendChild(project);
     }
   })

@@ -32,19 +32,27 @@ async function getAnyDog() {
     .then(async (response) => {
       //check response status
       console.log("main_response_status:", response.status);
-      //when response is ready, parse returned data and hold in variable
-      const data = await response.json();
-      //log the JS object to view data
-      console.log("main_response_DataObj:", data);
-      //identify/grab key that holds target value: I want the img link
-      const imgLink = await data.message;
-      //log variable to check it holds desired value/data
-      console.log("data.message_value:", imgLink);
-      //return the target value for use in next then method
-
-      return imgLink;
-      //(this will be represented by response2 below)
+      if (!response.ok) {
+        alert("There was a problem with the submitted request.");
+        throw new Error("Failed Request: " + response.status);
+      }
+      //when response is ready, parse returned data
+      return response.json();
     })
+    .then(
+      //use the parsed data here
+      (data) => {
+        //log the JS object to view data
+        console.log("main_response_DataObj:", data);
+        //identify/grab object key that holds target value: I want the img link
+        const imgLink = data.message;
+        //log variable to check it holds desired value/data
+        console.log("data.message_value:", imgLink);
+        //return the target value for use in next then method
+        return imgLink;
+        //(this will be represented by response2 below)
+      },
+    )
     //then take the returned imgLink/response2 and use it set the html main-img src
     .then(async function (response2) {
       //set the main-img src with the imgLink/response2
@@ -61,8 +69,15 @@ fetch(allBreedsURL)
   .then(async (response) => {
     //check response status
     console.log("breeds_response_status:", response.status);
-    //await to store the data in useable JS format
-    const data = await response.json();
+
+    if (!response.ok) {
+      alert("There was a problem with the list data request.");
+      throw new Error("Failed Request: " + response.status);
+    }
+    //when response is ready, parse returned data
+    return response.json();
+  })
+  .then((data) => {
     //log JS object
     console.log("breeds_dataObj", data);
     //store the keys of the target object element in allBreeds variable
@@ -109,20 +124,25 @@ dropDownList.addEventListener("submit", async function (event) {
 
   //FINAL API CALL--BY BREED ENDPOINT: the submit button WILL DISPLAY A RANDOM IMG OF SELECTED BREED
   fetch(selectBreedURL)
-    //API response is returned and used here:
     .then(async (response) => {
       //check response status
       console.log("selectBreed_response_status:", response.status);
-      //when response is ready, parse returned data and hold in variable
-      const data = await response.json();
+
+      if (!response.ok) {
+        alert("There was a problem with the selected data request.");
+        throw new Error("Failed Request: " + response.status);
+      }
+      //when response is ready, parse returned data
+      return response.json();
+    })
+    .then((data) => {
       //log the JS object to view data
       console.log("selectBreed_response_DataObj:", data);
       //identify/grab key that holds target value: I want the selected breed img link
-      const selectBreedImgLink = await data.message;
+      const selectBreedImgLink = data.message;
       //log variable to check it holds desired value/data
       console.log("data.message_value:", selectBreedImgLink);
       //return the target value for use in next then method
-
       return selectBreedImgLink;
       //(this will be represented by response2 below)
     })
