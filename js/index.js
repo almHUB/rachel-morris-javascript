@@ -129,14 +129,12 @@ fetch("https://api.github.com/users/almhub/repos")
 
     for (let i = 0; i < repositories.length; i++) {
       let project = document.createElement("li");
-      let projectPara = document.createElement("p");
-      projectPara.innerText = repositories[i].description;
 
       project.classList.add("projectItem");
       project.innerHTML = `
       <a href="${repositories[i].html_url}">${repositories[i].name}</a>
       <br>
-      <p class="projectPara">${projectPara.innerText} </p>
+      <p class="projectPara">${repositories[i].description} </p>
         
       `;
       projectList.appendChild(project);
